@@ -144,7 +144,7 @@ public class ExposureService implements DisposableBean {
 
     private String selfLink(String borrowerId) {
         try {
-            return URI.create(publicBaseUrl + "/api/borrowers/" + borrowerId + "/exposure").toURL().toString();
+            return URI.create((publicBaseUrl + "/api/borrowers/" + borrowerId + "/exposure").trim()).toURL().toString();
         } catch (IllegalArgumentException | MalformedURLException e) {
             throw new IllegalStateException("Bad public base URL: " + publicBaseUrl, e);
         }
