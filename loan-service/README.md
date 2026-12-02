@@ -59,7 +59,7 @@ The app runs on `http://localhost:8080` with endpoints:
 
 ## Tech Stack
 
-- Java 17
+- Java 21
 - Spring Boot 3.2
 - Spring Data JPA
 - H2 (in-memory, simulating legacy DW)
