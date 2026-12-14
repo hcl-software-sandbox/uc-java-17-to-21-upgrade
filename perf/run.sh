@@ -27,7 +27,7 @@ case "$APP" in
   *) echo "unknown app $APP" >&2; exit 2 ;;
 esac
 
-(cd "$WORK" && exec java -jar "$JAR" --server.port="$PORT" "${ARGS[@]}" > "$WORK/app.log" 2>&1) &
+(cd "$WORK" && exec "${JAVA_HOME:+$JAVA_HOME/bin/}java" -jar "$JAR" --server.port="$PORT" "${ARGS[@]}" > "$WORK/app.log" 2>&1) &
 APP_PID=$!
 trap 'kill $APP_PID 2>/dev/null || true; wait $APP_PID 2>/dev/null || true; rm -rf "$WORK"' EXIT
 for _ in $(seq 1 90); do
