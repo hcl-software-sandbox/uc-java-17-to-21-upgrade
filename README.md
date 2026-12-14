@@ -18,7 +18,7 @@ Both source `main` branches were imported with full history. Conduit was on Java
 
 ## Build and test
 
-Requires JDK 17 on `PATH` / `JAVA_HOME`.
+Requires JDK 21 on `PATH` / `JAVA_HOME`.
 
 ```bash
 make baseline            # both apps
