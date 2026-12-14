@@ -88,6 +88,23 @@ public class ProfileSummaryServiceTest {
   }
 
   @Test
+  public void should_preserve_brackets_and_spaces_in_public_base_url() {
+    ProfileSummaryService bracketUrlService =
+        new ProfileSummaryService(
+            userReadService, readService, 1, 0, " https://example.com/[team space]");
+    when(userReadService.findByUsername(eq("author")))
+        .thenReturn(new UserData("u1", "a@test.com", "author", "", ""));
+    when(readService.authoredArticles(eq("u1"))).thenReturn(Collections.emptyList());
+    try {
+      assertEquals(
+          "https://example.com/[team space]/profiles/author",
+          bracketUrlService.summarize("author").orElseThrow().getProfileUrl());
+    } finally {
+      bracketUrlService.destroy();
+    }
+  }
+
+  @Test
   public void should_reject_bad_public_base_url() {
     ProfileSummaryService badUrlService =
         new ProfileSummaryService(userReadService, readService, 1, 0, "not-a-url");

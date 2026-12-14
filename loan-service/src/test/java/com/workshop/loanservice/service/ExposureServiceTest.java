@@ -80,6 +80,20 @@ class ExposureServiceTest {
     }
 
     @Test
+    void preservesBracketsAndSpacesInPublicBaseUrl() {
+        ExposureService bracketUrlService = new ExposureService(borrowerRepository, loanAccountRepository,
+                paymentRepository, 2, 0, " https://example.com/[team space]");
+        when(borrowerRepository.findById("B-2")).thenReturn(Optional.of(borrower("B-2", "")));
+        when(loanAccountRepository.findByBorrowerId("B-2")).thenReturn(List.of());
+        try {
+            assertEquals("https://example.com/[team space]/api/borrowers/B-2/exposure",
+                    bracketUrlService.getExposure("B-2").getSelfLink());
+        } finally {
+            bracketUrlService.destroy();
+        }
+    }
+
+    @Test
     void unknownBorrowerFails() {
         when(borrowerRepository.findById("B-404")).thenReturn(Optional.empty());
         when(loanAccountRepository.findByBorrowerId("B-404")).thenReturn(List.of());
