@@ -1,6 +1,6 @@
 # uc-java-17-to-21-upgrade
 
-Two Spring Boot services on a common **Java 17 / Spring Boot 3.2.12** baseline. The workshop upgrades both to **Java 21 / Spring Boot 3.3+** and proves nothing changed, using the existing tests plus a behavioural parity check.
+Two Spring Boot services upgraded from **Java 17 / Spring Boot 3.2.12** to **Java 21 / Spring Boot 3.3.13**. The existing tests and behavioural parity checks verify that the upgrade preserves API behaviour.
 
 | App | Path | Build | What it is | Imported from |
 |---|---|---|---|---|
@@ -11,10 +11,10 @@ Both source `main` branches were imported with full history. Conduit was on Java
 
 ## Versions
 
-| | Baseline (this branch) | Workshop target |
+| | Workshop baseline | Current |
 |---|---|---|
 | Java | 17 | 21 |
-| Spring Boot | 3.2.12 (both apps) | 3.3.x or later (both apps) |
+| Spring Boot | 3.2.12 (both apps) | 3.3.13 (both apps) |
 
 ## Build and test
 
