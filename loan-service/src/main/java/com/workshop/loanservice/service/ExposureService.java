@@ -143,8 +143,15 @@ public class ExposureService implements DisposableBean {
     }
 
     private String selfLink(String borrowerId) {
+        String link = (publicBaseUrl + "/api/borrowers/" + borrowerId + "/exposure").trim();
         try {
-            return URI.create((publicBaseUrl + "/api/borrowers/" + borrowerId + "/exposure").trim()).toURL().toString();
+            int colon = link.indexOf(':');
+            if (colon < 1) {
+                throw new MalformedURLException("no protocol: " + link);
+            }
+            // Validate the protocol without imposing URI syntax on the link text.
+            URI.create(link.substring(0, colon + 1) + "file:/!/").toURL();
+            return link;
         } catch (IllegalArgumentException | MalformedURLException e) {
             throw new IllegalStateException("Bad public base URL: " + publicBaseUrl, e);
         }

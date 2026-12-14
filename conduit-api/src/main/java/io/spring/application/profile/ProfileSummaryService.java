@@ -118,13 +118,18 @@ public class ProfileSummaryService implements DisposableBean {
   }
 
   private String profileUrl(String username) {
-    String base;
+    String link = (publicBaseUrl + "/profiles/" + username).trim();
     try {
-      base = URI.create(publicBaseUrl.stripLeading()).toURL().toString();
+      int colon = link.indexOf(':');
+      if (colon < 1) {
+        throw new MalformedURLException("no protocol: " + link);
+      }
+      // Validate the protocol without imposing URI syntax on the link text.
+      URI.create(link.substring(0, colon + 1) + "file:/!/").toURL();
+      return link;
     } catch (IllegalArgumentException | MalformedURLException e) {
       throw new IllegalStateException("Bad public base URL: " + publicBaseUrl, e);
     }
-    return (base + "/profiles/" + username).trim();
   }
 
   @Override
